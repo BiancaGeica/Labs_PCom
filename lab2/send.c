@@ -28,14 +28,26 @@ int send_frame(char *buf, int size)
 {
 
 	/* TODO 1.1: Create a new frame. */
+	struct Frame frame_send;
 
 	/* TODO 1.2: Copy the data from buffer to our frame structure */
+	frame_send.frame_delim_start[0] = DLE;
+	frame_send.frame_delim_start[1] = STX;
+
+	strcpy(frame_send.payload, buf);
+
+	frame_send.frame_delim_end[0] = DLE;
+	frame_send.frame_delim_end[1] = ETX;
 
 	/* TODO 2.1: Set the destination and source */
 
+
 	/* TODO 1.3: We can cast the frame to a char *, and iterate through sizeof(struct Frame) bytes
 	 calling send_bytes. */
-
+	 char *frame_char = (char *)&frame_send;
+	for (int i = 0; i < sizeof(struct Frame); i++) {
+		send_byte(frame_char[i]);
+	}
 	/* if all went all right, return 0 */
 	return 0;
 }
