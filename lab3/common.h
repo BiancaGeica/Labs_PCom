@@ -3,6 +3,10 @@
 #include <stdbool.h>
 #include "link_emulator/lib.h"
 
+#define ACK 0
+#define NACK 1
+#define data 2
+
 uint8_t simple_csum(uint8_t *buf, size_t len);
 
 uint32_t crc32(uint8_t *buf, size_t len);
@@ -11,6 +15,8 @@ uint32_t crc32(uint8_t *buf, size_t len);
 struct l3_msg_hdr {
 	uint16_t len;
 	uint32_t sum;
+
+	uint8_t type; //tipul pachetului: ACK, NACK sau data (de date pe care il trimit)
 };
 
 /* Layer 3 frame */
