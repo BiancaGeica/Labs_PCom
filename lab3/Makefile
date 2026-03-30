@@ -1,4 +1,4 @@
-CFLAGS= -Wall -Werror -Wno-error=unused-variable -I../common/
+CFLAGS= -Wall -Werror -Wno-error=unused-variable -I../common/ 
 
 all: send recv
 
